@@ -1,0 +1,27 @@
+# Русский алфавит без ё
+alphabet_lower = 'абвгдежзийклмнопрстуфхцчшщъыьэюя'
+alphabet_upper = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
+
+text = input("Введите предложение на русском: ")
+K = int(input("Введите шаг сдвига K (1-9): "))
+
+encrypted_text = "" # Сюда будем собирать зашифрованный текст
+
+for char in text:
+    if char in alphabet_lower:
+        # Находим индекс буквы в алфавите
+        old_index = alphabet_lower.index(char)
+        # Вычисляем новый индекс. Остаток от деления (%) помогает "зациклить" алфавит
+        new_index = (old_index + K) % 33 
+        encrypted_text += alphabet_lower[new_index]
+        
+    elif char in alphabet_upper:
+        old_index = alphabet_upper.index(char)
+        new_index = (old_index + K) % 33
+        encrypted_text += alphabet_upper[new_index]
+        
+    else:
+        # Если это пробел, запятая, цифра и т.д. - оставляем без изменений
+        encrypted_text += char
+
+print("Зашифрованный текст:", encrypted_text)
