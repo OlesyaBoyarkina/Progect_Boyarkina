@@ -1,0 +1,20 @@
+def print_horizontal_line(length):
+    # Печатает горизонтальную линию из звездочек
+    print("*" * length)
+
+def print_vertical_line(length):
+    # Печатает боковые стенки рамки
+    print("*", " " * (length - 4), "*")
+
+word = input("Введите слово для рамки: ")
+# Длина рамки = длина слова + 4 (по 2 пробела с каждой стороны)
+frame_length = len(word) + 4
+
+# Рисуем верхнюю границу
+print_horizontal_line(frame_length)
+# Рисуем пустую строку, слово и пустую строку (боковые границы)
+print_vertical_line(frame_length)
+print("*", word, "*")
+print_vertical_line(frame_length)
+# Рисуем нижнюю границу
+print_horizontal_line(frame_length)
