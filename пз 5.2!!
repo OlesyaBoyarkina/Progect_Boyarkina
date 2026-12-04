@@ -1,0 +1,17 @@
+def digit_count_sum(K):
+    count = 0
+    total_sum = 0
+    while K > 0:
+        digit = K % 10
+        total_sum += digit
+        count += 1
+        K = K // 10
+    return count, total_sum  # Возвращаем сразу два результата
+
+# Цикл для ввода 5 чисел
+print("Введите 5 целых чисел:")
+for i in range(5):
+    number = int(input(f"Число {i+1}: "))
+    # Ловим то, что вернула функция
+    c, s = digit_count_sum(number)
+    print(f"В числе {number}: количество цифр = {c}, сумма = {s}")
