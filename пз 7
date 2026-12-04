@@ -1,0 +1,11 @@
+import string
+
+N = int(input("Введите число N (от 1 до 25): "))
+
+# string.ascii_lowercase - это строка со всеми строчными буквами 'abcdefghijklmnopqrstuvwxyz'
+alphabet = string.ascii_lowercase
+
+# Берем последние N букв (срез [-N:]) и переворачиваем их ([::-1])
+result = alphabet[-N:][::-1]
+
+print(f"Последние {N} букв в обратном порядке: {result}")
